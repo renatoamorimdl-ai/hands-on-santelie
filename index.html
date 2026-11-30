@@ -65,10 +65,8 @@ header img{width:clamp(150px,14vw,180px)}
 .evento{margin-top:18px;font-size:clamp(19px,2.2vw,23px);line-height:1.4}
 .evento strong{color:var(--branco)}
 .selo{display:inline-block;margin-top:14px;padding:7px 18px;border:1px solid var(--bege);border-radius:30px;font-size:15px;font-weight:700}
-.preco{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:22px}
-.preco b{font-size:clamp(48px,6vw,66px);line-height:1;color:var(--branco);letter-spacing:-.03em;white-space:nowrap}
-.preco span{font-weight:600}
-.hero .botao{margin-top:20px;width:100%;max-width:420px}
+.hero .botao{display:flex;margin-top:26px;width:100%;max-width:420px}
+.aviso{max-width:420px;margin-top:12px;font-size:15px;text-align:center}
 .hero-foto{grid-area:foto;position:relative;align-self:end;width:100%;max-width:520px;margin:18px auto 0}
 .hero-foto img{width:100%;-webkit-mask-image:linear-gradient(#000 78%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 78%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 90%,transparent);mask-composite:intersect}
 .legenda{position:absolute;left:0;bottom:18px;font-size:15px;line-height:1.35;text-shadow:0 1px 10px #000}
@@ -87,6 +85,11 @@ header img{width:clamp(150px,14vw,180px)}
 .modulos li{padding-top:24px;border-top:3px solid var(--preto)}
 .modulos p{margin-top:12px;max-width:52ch}
 
+.levar{margin-top:48px;padding:28px;border-radius:24px;background:#000;color:var(--bege)}
+.levar h3{color:var(--branco)}
+.levar ul{margin:14px 0 0;padding-left:20px}
+.levar li{margin-top:6px;font-weight:600}
+
 .publico{display:grid;gap:36px;margin-top:44px}
 .publico div{padding-top:22px;border-top:1px solid var(--linha)}
 .publico h3{color:var(--branco)}
@@ -95,7 +98,10 @@ header img{width:clamp(150px,14vw,180px)}
 .professor-linha{margin-top:56px;padding:28px;border-radius:24px;background:var(--bege);color:var(--preto)}
 .professor-linha p{margin-top:8px;max-width:60ch}
 
-.fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+.aula{margin:40px 0 0}
+.aula img{width:100%;border-radius:16px}
+.aula figcaption{margin-top:10px;font-size:15px}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 .fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
 .estrutura{margin:32px 0 0;padding:0;list-style:none;display:grid;gap:0}
 .estrutura li{padding:16px 0;border-top:1px solid rgba(0,0,0,.2);font-weight:600}
@@ -110,10 +116,6 @@ form h3{margin-bottom:22px}
 label.campo{display:block;margin-bottom:6px;font-weight:700}
 input[type=text],select{width:100%;min-height:54px;padding:12px 14px;margin-bottom:18px;border:2px solid transparent;border-radius:12px;background:var(--branco);color:var(--preto);font:500 17px "Inter Tight",system-ui,sans-serif}
 input:focus,select:focus{border-color:var(--preto)}
-fieldset{margin:0 0 22px;padding:0;border:0}
-legend{margin-bottom:8px;padding:0;font-weight:700}
-.opcao{display:flex;align-items:center;gap:12px;min-height:54px;margin-bottom:8px;padding:10px 14px;border-radius:12px;background:var(--branco);font-weight:600;cursor:pointer}
-.opcao input{width:20px;height:20px;margin:0;accent-color:var(--vermelho)}
 form .botao{width:100%}
 .nota{margin-top:14px;font-size:14px;text-align:center}
 
@@ -141,13 +143,13 @@ footer p{margin-bottom:6px}
 @media (min-width:760px){
   .modulos,.publico{grid-template-columns:1fr 1fr;gap:48px}
   .fotos{gap:20px}
+  .aula img{aspect-ratio:3/2;object-fit:cover;object-position:50% 30%}
   .estrutura{grid-template-columns:1fr 1fr;column-gap:48px}
 }
 @media (min-width:900px){
   .hero .wrap{grid-template-columns:1fr 1fr;grid-template-areas:"texto foto";gap:32px;padding-top:22px}
   .hero h1{font-size:clamp(44px,4.6vw,60px)}
   .evento{font-size:20px}
-  .preco b{font-size:54px}
   .hero-texto{padding-bottom:48px}
   .hero-foto{margin:0;justify-self:end}
   .inscricao .wrap{grid-template-columns:1fr 1fr;align-items:start}
@@ -156,7 +158,6 @@ footer p{margin-bottom:6px}
 }
 @media (min-width:900px) and (max-height:760px){
   .hero h1{font-size:46px}
-  .preco{margin-top:14px}
   .hero .botao{margin-top:14px}
   header img{width:140px}
 }
@@ -187,8 +188,8 @@ footer p{margin-bottom:6px}
         </script>
         <p class="evento"><strong>Hands On de Natal</strong> para graduandos e recém-formados em odontologia.<br><strong>Terça, 22/12</strong>, em Madalena, Recife. <strong>Turma com 20 vagas.</strong></p>
         <span class="selo" id="contagem">O último hands-on do ano</span>
-        <p class="preco"><b>R$ 350</b><span>à vista, ou R$ 450 em 3x no cartão</span></p>
         <a class="botao" href="#inscricao" data-cta="topo">Garantir minha vaga</a>
+        <p class="aviso">Valores e formas de pagamento pelo WhatsApp.</p>
       </div>
       <div class="hero-foto">
         <img src="/assets/professor.webp" width="800" height="933" alt="Professor Ricardo Paredes" fetchpriority="high">
@@ -213,6 +214,13 @@ footer p{margin-bottom:6px}
           <p>Um protocolo para dar forma à resina, refinar a superfície e chegar a um polimento com aparência natural.</p>
         </li>
       </ul>
+      <div class="levar">
+        <h3>O que você precisa levar</h3>
+        <ul>
+          <li>Kit acadêmico com caneta de alta rotação e de baixa rotação</li>
+          <li>Broca multilaminada tronco-cônica</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -239,6 +247,11 @@ footer p{margin-bottom:6px}
   <section class="claro bloco" aria-labelledby="t-estrutura">
     <div class="wrap">
       <h2 id="t-estrutura">Uma sala montada para hands-on</h2>
+      <p class="intro">O que o professor faz na bancada aparece ampliado no telão e na TV, para você acompanhar cada detalhe do seu lugar.</p>
+      <figure class="aula">
+        <img src="/assets/aula-telao.webp" width="1400" height="1130" loading="lazy" alt="Alunos nas bancadas acompanhando a demonstração do professor ampliada no telão e na TV">
+        <figcaption>Aula na Santeliê Dental Class, com a demonstração transmitida ao vivo nas telas</figcaption>
+      </figure>
       <div class="fotos">
         <img src="/assets/sala-santelie.webp" width="900" height="1200" loading="lazy" alt="Bancadas de treinamento da Santeliê Dental Class, com a logo na parede">
         <img src="/assets/sala-bancadas.webp" width="900" height="1200" loading="lazy" alt="Sala de aula com fileiras de bancadas, telão e televisão">
@@ -260,8 +273,8 @@ footer p{margin-bottom:6px}
           <dt>Data</dt><dd>Terça, 22/12/2026</dd>
           <dt>Vagas</dt><dd>20 no total</dd>
           <dt>Local</dt><dd>R. Comendador Bento Aguiar, 114, Madalena, Recife</dd>
-          <dt>À vista</dt><dd>R$ 350</dd>
-          <dt>No cartão</dt><dd>R$ 450 em 3x</dd>
+          <dt>Levar</dt><dd>Kit acadêmico de alta e baixa rotação e broca multilaminada tronco-cônica</dd>
+          <dt>Valores</dt><dd>Informados pelo WhatsApp</dd>
         </dl>
       </div>
 
@@ -276,14 +289,9 @@ footer p{margin-bottom:6px}
           <option>Dentista recém-formado</option>
           <option>Dentista formado há mais tempo</option>
         </select>
-        <fieldset>
-          <legend>Como prefere pagar</legend>
-          <label class="opcao"><input type="radio" name="pagamento" value="R$ 350 à vista" checked> R$ 350 à vista</label>
-          <label class="opcao"><input type="radio" name="pagamento" value="R$ 450 em 3x no cartão"> R$ 450 em 3x no cartão</label>
-        </fieldset>
         <p id="erro" role="alert" style="color:var(--vermelho);font-weight:700;margin-bottom:12px" hidden></p>
         <button class="botao" type="submit">Garantir minha vaga</button>
-        <p class="nota">O WhatsApp abre com a mensagem pronta. É só enviar.</p>
+        <p class="nota">O WhatsApp abre com a mensagem pronta. É por lá que a equipe passa valores e formas de pagamento.</p>
         <noscript><p class="nota"><a href="https://wa.me/5581996665450">Falar com a equipe pelo WhatsApp</a></p></noscript>
       </form>
     </div>
@@ -302,6 +310,10 @@ footer p{margin-bottom:6px}
           <p>Não. É um curso para estudantes e profissionais de odontologia. Pacientes são atendidos pela Santeliê Oral.</p>
         </details>
         <details>
+          <summary>Preciso levar algum material?</summary>
+          <p>Sim. Leve o kit acadêmico com caneta de alta e de baixa rotação e a broca multilaminada tronco-cônica.</p>
+        </details>
+        <details>
           <summary>Quando e onde acontece?</summary>
           <p>Terça-feira, 22/12/2026, na Santeliê Dental Class: R. Comendador Bento Aguiar, 114, Madalena, Recife (PE).</p>
         </details>
@@ -310,12 +322,12 @@ footer p{margin-bottom:6px}
           <p>A turma tem 20 vagas.</p>
         </details>
         <details>
-          <summary>Quais são as formas de pagamento?</summary>
-          <p>R$ 350 à vista ou R$ 450 em 3x no cartão.</p>
+          <summary>Qual é o valor e como posso pagar?</summary>
+          <p>A equipe informa o valor e as formas de pagamento pelo WhatsApp.</p>
         </details>
         <details>
           <summary>Como confirmo a inscrição?</summary>
-          <p>Preencha o formulário e envie a mensagem no WhatsApp. A equipe conclui a inscrição por lá e responde sobre horários e materiais.</p>
+          <p>Preencha o formulário e envie a mensagem no WhatsApp. A equipe conclui a inscrição por lá e responde sobre valores e horários.</p>
         </details>
       </div>
     </div>
@@ -332,7 +344,7 @@ footer p{margin-bottom:6px}
 </footer>
 
 <div class="barra" id="barra">
-  <div><b>R$ 350</b><span>à vista, 22/12</span></div>
+  <div><b>22/12</b><span>Turma com 20 vagas</span></div>
   <a class="botao" href="#inscricao" data-cta="barra">Garantir vaga</a>
 </div>
 
@@ -355,7 +367,7 @@ footer p{margin-bottom:6px}
   if (encerrado) {
     document.getElementById("t-inscricao").textContent = "As inscrições desta turma foram encerradas";
     document.querySelector("#form h3").textContent = "Saiba das próximas turmas";
-    document.querySelector("#form fieldset").hidden = true;
+    document.querySelector(".aviso").hidden = true;
     document.querySelectorAll(".botao").forEach(function (b) { b.textContent = "Ver próximas turmas"; });
   }
 
@@ -382,14 +394,14 @@ footer p{margin-bottom:6px}
     erro.hidden = true;
     var msg = encerrado
       ? "Olá! Quero saber das próximas turmas da Santeliê Dental Class.\nNome: " + nome + "\nMomento: " + momento
-      : "Olá! Quero garantir minha vaga no Hands On de Natal (22/12).\nNome: " + nome + "\nMomento: " + momento + "\nPagamento: " + form.pagamento.value;
+      : "Olá! Quero garantir minha vaga no Hands On de Natal (22/12) e saber o valor.\nNome: " + nome + "\nMomento: " + momento;
     var ref = (params.get("utm_content") || "").replace(/[^\w.-]/g, "").slice(0, 40);
     if (ref) msg += "\nRef: " + ref;
     var url = "https://wa.me/" + cfg.whatsapp + "?text=" + encodeURIComponent(msg);
     /* o lead é contado uma única vez, sem dados pessoais */
     if (!enviado) {
       enviado = true;
-      enviar("lead_form_submit", { momento: momento, pagamento: encerrado ? "" : form.pagamento.value });
+      enviar("lead_form_submit", { momento: momento });
     }
     setTimeout(function () { location.href = url; }, 400);
   });

@@ -14,7 +14,7 @@ No topo do `index.html`, em `window.CONFIG`:
 No ar em https://hands-on-santelie.vercel.app. Se mudar o domínio, atualizar `og:url` e `og:image`.
 
 ## Eventos no dataLayer
-- `lead_form_submit` (conversão principal; parâmetros `momento`, `pagamento`)
+- `lead_form_submit` (conversão principal; parâmetro `momento`)
 - `cta_click` (`cta_local`)
 - `whatsapp_click` (`cta_local`)
 
