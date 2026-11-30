@@ -17,6 +17,7 @@ No ar em https://hands-on-santelie.vercel.app. Se mudar o domínio, atualizar `o
 - `lead_form_submit` (conversão principal; parâmetro `momento`)
 - `cta_click` (`cta_local`)
 - `whatsapp_click` (`cta_local`)
+- `mapa_click`
 
 ## Variações do título
 - padrão: `/`

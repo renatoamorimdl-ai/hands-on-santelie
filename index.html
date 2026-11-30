@@ -106,6 +106,12 @@ header img{width:clamp(150px,14vw,180px)}
 .estrutura{margin:32px 0 0;padding:0;list-style:none;display:grid;gap:0}
 .estrutura li{padding:16px 0;border-top:1px solid rgba(0,0,0,.2);font-weight:600}
 
+.local{display:grid;gap:20px;margin-top:56px}
+.local p{margin-top:10px;max-width:40ch}
+.mapa-link{display:inline-flex;align-items:center;min-height:50px;margin-top:18px;padding:10px 24px;border:2px solid var(--preto);border-radius:40px;font-weight:700;text-decoration:none}
+.mapa-link:hover{background:var(--preto);color:var(--bege)}
+.local iframe{width:100%;height:340px;border:0;border-radius:16px;background:#cfcbc6}
+
 /* inscrição */
 .inscricao .wrap{display:grid;gap:44px}
 .resumo dl{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;margin:30px 0 0}
@@ -145,6 +151,8 @@ footer p{margin-bottom:6px}
   .fotos{gap:20px}
   .aula img{aspect-ratio:3/2;object-fit:cover;object-position:50% 30%}
   .estrutura{grid-template-columns:1fr 1fr;column-gap:48px}
+  .local{grid-template-columns:1fr 2fr;gap:40px;align-items:center}
+  .local iframe{height:400px}
 }
 @media (min-width:900px){
   .hero .wrap{grid-template-columns:1fr 1fr;grid-template-areas:"texto foto";gap:32px;padding-top:22px}
@@ -186,7 +194,7 @@ footer p{margin-bottom:6px}
             if (Object.prototype.hasOwnProperty.call(titulos, v)) document.getElementById("titulo").textContent = titulos[v];
           })();
         </script>
-        <p class="evento"><strong>Hands On de Natal</strong> para graduandos e recém-formados em odontologia.<br><strong>Terça, 22/12</strong>, em Madalena, Recife. <strong>Turma com 20 vagas.</strong></p>
+        <p class="evento"><strong>Hands On de Natal</strong> para graduandos e recém-formados em odontologia.<br><strong>Terça, 22/12</strong>, em Recife. <strong>Turma com 20 vagas.</strong></p>
         <span class="selo" id="contagem">O último hands-on do ano</span>
         <a class="botao" href="#inscricao" data-cta="topo">Garantir minha vaga</a>
         <p class="aviso">Valores e formas de pagamento pelo WhatsApp.</p>
@@ -262,6 +270,14 @@ footer p{margin-bottom:6px}
         <li>Projetor 8K e TV de 65" para acompanhar as demonstrações</li>
         <li>7 vagas de estacionamento exclusivas</li>
       </ul>
+      <div class="local">
+        <div>
+          <h3>Como chegar</h3>
+          <p>R. Comendador Bento Aguiar, 114, Madalena, Recife (PE), 50759-390</p>
+          <a class="mapa-link" data-mapa href="https://share.google/yQK6HRubIN2W6eH2m" target="_blank" rel="noopener">Abrir no Google Maps</a>
+        </div>
+        <iframe title="Mapa com a localização da Santeliê Dental Class" src="https://www.google.com/maps?q=Santeli%C3%AA+Dental+Class%2C+R.+Comendador+Bento+Aguiar%2C+114+-+Madalena%2C+Recife+-+PE%2C+50759-390&amp;z=16&amp;hl=pt-BR&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
     </div>
   </section>
 
@@ -377,6 +393,8 @@ footer p{margin-bottom:6px}
   document.querySelectorAll("[data-wa]").forEach(function (a) {
     a.addEventListener("click", function () { enviar("whatsapp_click", { cta_local: a.dataset.wa }); });
   });
+
+  document.querySelector("[data-mapa]").addEventListener("click", function () { enviar("mapa_click"); });
 
   var form = document.getElementById("form");
   var erro = document.getElementById("erro");
