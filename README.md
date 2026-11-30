@@ -1,0 +1,26 @@
+# Hands On de Natal | Santeliê Dental Class
+
+Landing page estática (sem build) do curso de 22/12/2026.
+
+## Publicar na Vercel
+Add New > Project > importar este repositório > Framework Preset: Other > Deploy.
+
+## Configurar
+No topo do `index.html`, em `window.CONFIG`:
+- `gtmId`: contêiner do Google Tag Manager (vazio = sem rastreamento)
+- `whatsapp`: número que recebe as inscrições
+- `encerraEm`: a partir dessa data a página passa a captar interesse em próximas turmas
+
+Em `og:image`, trocar pelo endereço completo após definir o domínio.
+
+## Eventos no dataLayer
+- `lead_form_submit` (conversão principal; parâmetros `momento`, `pagamento`)
+- `cta_click` (`cta_local`)
+- `whatsapp_click` (`cta_local`)
+
+## Variações do título
+- padrão: `/`
+- `/?v=substrato`
+- `/?v=resina`
+
+`utm_content` entra na mensagem do WhatsApp como "Ref".
