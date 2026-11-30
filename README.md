@@ -11,7 +11,7 @@ No topo do `index.html`, em `window.CONFIG`:
 - `whatsapp`: número que recebe as inscrições
 - `encerraEm`: a partir dessa data a página passa a captar interesse em próximas turmas
 
-Em `og:image`, trocar pelo endereço completo após definir o domínio.
+No ar em https://hands-on-santelie.vercel.app. Se mudar o domínio, atualizar `og:url` e `og:image`.
 
 ## Eventos no dataLayer
 - `lead_form_submit` (conversão principal; parâmetros `momento`, `pagamento`)
