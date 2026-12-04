@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hands On de Natal, 22/12 | Santeliê Dental Class</title>
+<title>Hands-On de Natal, 22/12 | Santeliê Dental Class</title>
 <meta name="description" content="Curso hands-on para graduandos e recém-formados em odontologia: substrato escurecido, morfologia, acabamento e polimento. 22/12 em Madalena, Recife.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Hands On de Natal, 22/12 | Santeliê Dental Class">
+<meta property="og:title" content="Hands-On de Natal, 22/12 | Santeliê Dental Class">
 <meta property="og:description" content="Para graduandos e recém-formados em odontologia. O último hands-on do ano, em Madalena, Recife.">
 <meta property="og:url" content="https://hands-on-santelie.vercel.app/">
 <meta property="og:image" content="https://hands-on-santelie.vercel.app/assets/og.jpg">
@@ -202,7 +202,7 @@ footer p{margin-bottom:6px}
             if (Object.prototype.hasOwnProperty.call(titulos, v)) document.getElementById("titulo").textContent = titulos[v];
           })();
         </script>
-        <p class="evento"><strong>Hands On de Natal</strong> para graduandos e recém-formados em odontologia.<br><strong>Terça, 22/12</strong>, em Recife. <strong>Turma com 20 vagas.</strong></p>
+        <p class="evento"><strong>Hands-On de Natal</strong> para graduandos e recém-formados em odontologia.<br><strong>Terça, 22/12</strong>, em Recife. <strong>Turma com 20 vagas.</strong></p>
         <span class="selo" id="contagem">O último hands-on do ano</span>
         <a class="botao" href="#inscricao" data-cta="topo">Garantir minha vaga</a>
         <p class="aviso">Valores e formas de pagamento pelo WhatsApp.</p>
@@ -327,7 +327,7 @@ footer p{margin-bottom:6px}
       <div class="faq-lista">
         <details>
           <summary>Quem pode participar?</summary>
-          <p>O Hands On de Natal é voltado a estudantes de graduação e a recém-formados em odontologia.</p>
+          <p>O Hands-On de Natal é voltado a estudantes de graduação e a recém-formados em odontologia.</p>
         </details>
         <details>
           <summary>É um atendimento para pacientes?</summary>
@@ -420,7 +420,7 @@ footer p{margin-bottom:6px}
     erro.hidden = true;
     var msg = encerrado
       ? "Olá! Quero saber das próximas turmas da Santeliê Dental Class.\nNome: " + nome + "\nMomento: " + momento
-      : "Olá! Quero garantir minha vaga no Hands On de Natal (22/12) e saber o valor.\nNome: " + nome + "\nMomento: " + momento;
+      : "Olá! Quero garantir minha vaga no Hands-On de Natal (22/12) e saber o valor.\nNome: " + nome + "\nMomento: " + momento;
     var ref = (params.get("utm_content") || "").replace(/[^\w.-]/g, "").slice(0, 40);
     if (ref) msg += "\nRef: " + ref;
     var url = "https://wa.me/" + cfg.whatsapp + "?text=" + encodeURIComponent(msg);
@@ -428,7 +428,7 @@ footer p{margin-bottom:6px}
     if (!enviado) {
       enviado = true;
       enviar("lead_form_submit", { momento: momento });
-      if (cfg.pixelId && !encerrado) fbq("track", "Lead", { content_name: "Hands On de Natal 22/12" });
+      if (cfg.pixelId && !encerrado) fbq("track", "Lead", { content_name: "Hands-On de Natal 22/12" });
     }
     setTimeout(function () { location.href = url; }, 700);
   });
