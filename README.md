@@ -7,6 +7,7 @@ Add New > Project > importar este repositório > Framework Preset: Other > Deplo
 
 ## Configurar
 No topo do `index.html`, em `window.CONFIG`:
+- `pixelId`: Meta Pixel instalado direto na página (PageView em todas as visitas e `Lead` no envio do formulário). Se mais tarde usar GTM, deixe só um dos dois ativo para não contar em dobro
 - `gtmId`: contêiner do Google Tag Manager (vazio = sem rastreamento)
 - `whatsapp`: número que recebe as inscrições
 - `encerraEm`: a partir dessa data a página passa a captar interesse em próximas turmas

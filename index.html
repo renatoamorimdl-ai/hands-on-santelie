@@ -18,11 +18,19 @@
 <script>
   /* CONFIGURAÇÃO: edite somente aqui */
   window.CONFIG = {
+    pixelId: "1104174342537749",   /* Meta Pixel. Vazio = desligado */
     gtmId: "",                      /* ex.: "GTM-XXXXXXX". Vazio = nenhum rastreamento carregado */
     whatsapp: "5581996665450",
     encerraEm: "2026-12-23T00:00:00-03:00"
   };
   window.dataLayer = window.dataLayer || [];
+  /* Meta Pixel: carrega só se pixelId estiver preenchido (não instale o mesmo pixel também no GTM) */
+  (function (f, b, e, v, n, t, s) {
+    if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+    if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+    t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+  })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+  if (window.CONFIG.pixelId) { fbq("init", window.CONFIG.pixelId); fbq("track", "PageView"); }
   (function (id) {
     if (!id) return;
     window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
@@ -308,7 +316,7 @@ footer p{margin-bottom:6px}
         <p id="erro" role="alert" style="color:var(--vermelho);font-weight:700;margin-bottom:12px" hidden></p>
         <button class="botao" type="submit">Garantir minha vaga</button>
         <p class="nota">O WhatsApp abre com a mensagem pronta. É por lá que a equipe passa valores e formas de pagamento.</p>
-        <noscript><p class="nota"><a href="https://wa.me/5581996665450">Falar com a equipe pelo WhatsApp</a></p></noscript>
+        <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1104174342537749&ev=PageView&noscript=1"><p class="nota"><a href="https://wa.me/5581996665450">Falar com a equipe pelo WhatsApp</a></p></noscript>
       </form>
     </div>
   </section>
@@ -420,8 +428,9 @@ footer p{margin-bottom:6px}
     if (!enviado) {
       enviado = true;
       enviar("lead_form_submit", { momento: momento });
+      if (cfg.pixelId && !encerrado) fbq("track", "Lead", { content_name: "Hands On de Natal 22/12" });
     }
-    setTimeout(function () { location.href = url; }, 400);
+    setTimeout(function () { location.href = url; }, 700);
   });
 
   /* barra fixa no celular: some enquanto o botão do topo ou o formulário estão na tela */
