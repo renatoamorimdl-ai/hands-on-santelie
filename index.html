@@ -21,6 +21,7 @@
     pixelId: "1104174342537749",   /* Meta Pixel. Vazio = desligado */
     gtmId: "",                      /* ex.: "GTM-XXXXXXX". Vazio = nenhum rastreamento carregado */
     whatsapp: "5581996665450",
+  leadsUrl: "https://script.google.com/macros/s/AKfycbzuGc8Qot7HG5WzHK0JlWWC2tZgINdu4hcSCit_Bsz480vh-8KU2wjC3CKza_frXWPR/exec",   /* URL do app da web (Apps Script) que grava na planilha. Vazio = nao grava */
     encerraEm: "2026-12-23T00:00:00-03:00"
   };
   window.dataLayer = window.dataLayer || [];
@@ -128,7 +129,7 @@ header img{width:clamp(150px,14vw,180px)}
 form{padding:clamp(22px,4vw,36px);border-radius:24px;background:var(--bege);color:var(--preto)}
 form h3{margin-bottom:22px}
 label.campo{display:block;margin-bottom:6px;font-weight:700}
-input[type=text],select{width:100%;min-height:54px;padding:12px 14px;margin-bottom:18px;border:2px solid transparent;border-radius:12px;background:var(--branco);color:var(--preto);font:500 17px "Inter Tight",system-ui,sans-serif}
+input[type=text],input[type=tel],select{width:100%;min-height:54px;padding:12px 14px;margin-bottom:18px;border:2px solid transparent;border-radius:12px;background:var(--branco);color:var(--preto);font:500 17px "Inter Tight",system-ui,sans-serif}
 input:focus,select:focus{border-color:var(--preto)}
 form .botao{width:100%}
 .nota{margin-top:14px;font-size:14px;text-align:center}
@@ -313,9 +314,13 @@ footer p{margin-bottom:6px}
           <option>Dentista recém-formado</option>
           <option>Dentista formado há mais tempo</option>
         </select>
+        <label class="campo" for="whatsapp">Seu WhatsApp</label>
+        <input type="tel" id="whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(81) 99999-9999" maxlength="20" required aria-describedby="erro">
+        <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Não preencha<input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
         <p id="erro" role="alert" style="color:var(--vermelho);font-weight:700;margin-bottom:12px" hidden></p>
         <button class="botao" type="submit">Garantir minha vaga</button>
         <p class="nota">O WhatsApp abre com a mensagem pronta. É por lá que a equipe passa valores e formas de pagamento.</p>
+        <p class="nota">Ao continuar, você autoriza a Santeliê a usar seu nome e WhatsApp para falar com você sobre este curso.</p>
         <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1104174342537749&ev=PageView&noscript=1"><p class="nota"><a href="https://wa.me/5581996665450">Falar com a equipe pelo WhatsApp</a></p></noscript>
       </form>
     </div>
@@ -405,16 +410,26 @@ footer p{margin-bottom:6px}
   document.querySelector("[data-mapa]").addEventListener("click", function () { enviar("mapa_click"); });
 
   var form = document.getElementById("form");
+  form.whatsapp.addEventListener("input", function () {
+    var d = this.value.replace(/\D/g, "").slice(0, 11), r = d;
+    if (d.length > 6) r = "(" + d.slice(0, 2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(-4);
+    else if (d.length > 2) r = "(" + d.slice(0, 2) + ") " + d.slice(2);
+    else if (d.length) r = "(" + d;
+    this.value = r;
+  });
   var erro = document.getElementById("erro");
   var enviado = false;
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var nome = form.nome.value.trim();
     var momento = form.momento.value;
-    if (!nome || !momento) {
-      erro.textContent = !nome ? "Escreva seu nome para continuar." : "Selecione o seu momento para continuar.";
+    var whats = form.whatsapp.value.trim();
+    var digitos = whats.replace(/\D/g, "");
+    var whatsOk = (digitos.length === 10 || digitos.length === 11) || ((digitos.length === 12 || digitos.length === 13) && digitos.indexOf("55") === 0);
+    if (!nome || !momento || !whatsOk) {
+      erro.textContent = !nome ? "Escreva seu nome para continuar." : (!whatsOk ? "Informe seu WhatsApp com DDD, por exemplo (81) 99999-9999." : "Selecione o seu momento para continuar.");
       erro.hidden = false;
-      (!nome ? form.nome : form.momento).focus();
+      (!nome ? form.nome : (!whatsOk ? form.whatsapp : form.momento)).focus();
       return;
     }
     erro.hidden = true;
@@ -430,7 +445,21 @@ footer p{margin-bottom:6px}
       enviar("lead_form_submit", { momento: momento });
       if (cfg.pixelId && !encerrado) fbq("track", "Lead", { content_name: "Hands-On de Natal 22/12" });
     }
-    setTimeout(function () { location.href = url; }, 700);
+    var seguiu = false;
+    function seguir() { if (seguiu) return; seguiu = true; location.href = url; }
+    if (cfg.leadsUrl && !form.site.value) {
+      var dados = new URLSearchParams({
+        nome: nome, whatsapp: whats, momento: momento,
+        origem: params.get("utm_content") || "", variacao: params.get("v") || "",
+        consentimento: "sim"
+      });
+      try {
+        fetch(cfg.leadsUrl, { method: "POST", mode: "no-cors", body: dados, keepalive: true }).then(seguir, seguir);
+      } catch (x) { seguir(); }
+      setTimeout(seguir, 2500);
+    } else {
+      setTimeout(seguir, 700);
+    }
   });
 
   /* barra fixa no celular: some enquanto o botão do topo ou o formulário estão na tela */
