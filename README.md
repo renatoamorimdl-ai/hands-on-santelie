@@ -12,7 +12,7 @@ No topo do `index.html`, em `window.CONFIG`:
 - `whatsapp`: número que recebe as inscrições
 - `encerraEm`: a partir dessa data a página passa a captar interesse em próximas turmas
 
-No ar em https://hands-on-santelie.vercel.app. Se mudar o domínio, atualizar `og:url` e `og:image`.
+No ar em https://santelie.com.br/hands-on (espelho: https://hands-on-santelie.vercel.app). A rota /hands-on e a pasta /assets são servidas por rewrite no projeto `santelie` da Vercel. Se mudar o domínio, atualizar `og:url` e `og:image`.
 
 ## Eventos no dataLayer
 - `lead_form_submit` (conversão principal; parâmetro `momento`)
