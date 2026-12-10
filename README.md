@@ -26,3 +26,6 @@ No ar em https://santelie.com.br/hands-on (espelho: https://hands-on-santelie.ve
 - `/?v=resina`
 
 `utm_content` entra na mensagem do WhatsApp como "Ref".
+
+## Ícone de aba
+Os ícones estão em `assets/` (`favicon.ico`, `favicon-32.png`, `icon-192.png`, `apple-touch-icon.png`) e são o monograma "S" da Santeliê. As tags `<link rel="icon">` ficam no `<head>` do `index.html`. O padrão para as demais páginas está no README do repositório `santelie`.
